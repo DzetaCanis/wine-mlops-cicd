@@ -20,4 +20,7 @@ pull request - webhook - збірка і тести (CI) - навчання мо
 | `Jenkinsfile` | Jenkins Pipeline: етапи CI, CT, CD |
 
 Модель кожної збірки зберігається на хості в `/opt/mlops/models/<pull request>-<номер збірки>`.
+
 Перевірка GitHub Actions
+
+Перевірка Jenkins Pipeline
