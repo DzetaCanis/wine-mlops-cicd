@@ -1,0 +1,37 @@
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__database__DB_TYPE=sqlite3
+      # Jenkins клонує репозиторій за адресою з ROOT_URL, тому вона має бути доступна з мережі контейнерів
+      - GITEA__server__DOMAIN=gitea
+      - GITEA__server__ROOT_URL=http://gitea:3000/
+      # Без цього Gitea не надсилає webhook на локальні адреси
+      - GITEA__webhook__ALLOWED_HOST_LIST=*
+    ports:
+      - "3000:3000"
+    volumes:
+      - gitea-data:/data
+
+  jenkins:
+    build: ./jenkins
+    container_name: jenkins
+    # Root і docker.sock допустимі лише на навчальному стенді
+    user: root
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/mlops/models:/opt/mlops/models
+
+networks:
+  default:
+    name: mlops
+
+volumes:
+  gitea-data:
+  jenkins-data:

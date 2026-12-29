@@ -1,0 +1,5 @@
+gitea
+workflow-aggregator
+workflow-multibranch
+git
+pipeline-stage-view

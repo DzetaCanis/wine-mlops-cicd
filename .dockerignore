@@ -1,0 +1,9 @@
+.git
+.github
+.venv*
+jenkins
+Jenkinsfile
+docker-compose.yaml
+**/__pycache__
+**/*.pyc
+.pytest_cache
