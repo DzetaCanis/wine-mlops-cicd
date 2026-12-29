@@ -5,11 +5,12 @@
 
 ## Цикл
 
-pull request - webhook - збірка і тести (CI) - навчання моделі та збереження на хості (CT) - збірка образу і запуск контейнера застосунку (CD)
+pull request → webhook → збірка і тести (CI) → навчання моделі та збереження на хості (CT) → збірка образу і запуск контейнера застосунку (CD)
 
 ## Структура
 
 | Файл | Призначення |
+|---|---|
 | `app/main.py` | HTTP API: `/health`, `/model`, `/predict` |
 | `train.py` | навчання моделі, збереження `model.joblib` та `metrics.json` |
 | `data/wine.csv` | дані для навчання (178 записів) |
@@ -20,9 +21,3 @@ pull request - webhook - збірка і тести (CI) - навчання мо
 | `Jenkinsfile` | Jenkins Pipeline: етапи CI, CT, CD |
 
 Модель кожної збірки зберігається на хості в `/opt/mlops/models/<pull request>-<номер збірки>`.
-
-Перевірка GitHub Actions
-
-Перевірка Jenkins Pipeline
-
-Перевірка webhook

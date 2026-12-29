@@ -9,8 +9,9 @@ services:
       # Jenkins клонує репозиторій за адресою з ROOT_URL, тому вона має бути доступна з мережі контейнерів
       - GITEA__server__DOMAIN=gitea
       - GITEA__server__ROOT_URL=http://gitea:3000/
-      # Без цього Gitea не надсилає webhook на локальні адреси
-      - GITEA__webhook__ALLOWED_HOST_LIST=*
+      # Jenkins працює у приватній мережі Docker, а Gitea за замовчуванням не надсилає webhook на приватні адреси.
+      # Правило дозволяє такі адреси лише для webhook (секція [egress.scopes.webhook.allow.local]).
+      - GITEA__egress_0X2E_scopes_0X2E_webhook_0X2E_allow_0X2E_local__CIDRS=private
     ports:
       - "3000:3000"
     volumes:
