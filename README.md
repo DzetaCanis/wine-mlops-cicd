@@ -24,3 +24,5 @@ pull request - webhook - збірка і тести (CI) - навчання мо
 Перевірка GitHub Actions
 
 Перевірка Jenkins Pipeline
+
+Перевірка webhook
